@@ -10,9 +10,8 @@ checksum = "ace50bade8e6234aa140d9a2f552bbee1db4d353f69b8217bc503490fc1a9f26"
 
 [[package]]
 name = "blst"
-version = "0.3.16"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dcdb4c7013139a150f9fc55d123186dbfaba0d912817466282c73ac49e71fb45"
+version = "0.3.15"
+source = "git+https://github.com/supranational/blst?rev=6d960cd05d6fe2b5bc9ba161edf0c1a131b87c4c#6d960cd05d6fe2b5bc9ba161edf0c1a131b87c4c"
 dependencies = [
  "cc",
  "glob",
@@ -159,7 +158,7 @@ dependencies = [
 
 [[package]]
 name = "pyblst"
-version = "0.3.14"
+version = "0.3.15"
 dependencies = [
  "blst",
  "miette",
