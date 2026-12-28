@@ -1,6 +1,6 @@
 [package]
 name = "pyblst"
-version = "0.3.14"
+version = "0.3.15"
 edition = "2021"
 rust-version = "1.66.1"
 
@@ -9,7 +9,13 @@ name = "pyblst"
 crate-type = ["cdylib"]
 
 [dependencies]
-blst = "0.3.16"
+# blst v0.3.15, pinned by the commit of its tag, so the C library compiled in
+# is the one cardano-node 11.2.4 links (flake.lock: root iohkNix -> iohkNix_2
+# -> blst_2, supranational/blst v0.3.15 at 6d960cd0; iohk-nix
+# overlays/crypto/libblst.nix builds it with -D__BLST_PORTABLE__, which the
+# `portable` feature sets here too). A git dependency builds the C sources of
+# the repository at that commit (bindings/rust/build.rs uses the repo root).
+blst = { git = "https://github.com/supranational/blst", rev = "6d960cd05d6fe2b5bc9ba161edf0c1a131b87c4c", features = ["portable"] }
 miette = "5.10.0"
 num-bigint = "0.4.6"
 num-integer = "0.1.46"
